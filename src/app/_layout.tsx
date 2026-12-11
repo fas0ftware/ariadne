@@ -10,10 +10,12 @@ import {
   Poppins_600SemiBold,
   Poppins_700Bold,
 } from '@expo-google-fonts/poppins';
+import { JetBrainsMono_400Regular, JetBrainsMono_500Medium } from '@expo-google-fonts/jetbrains-mono';
 import { getDb } from '../db/database';
 import { getSettings, type Settings } from '../db/settings';
 import { SettingsProvider } from '../lib/SettingsContext';
 import { fonts, useTheme } from '../theme/theme';
+import { ThemeToggle } from '../components/ui';
 import { NotificationBridge } from '../notifications/NotificationBridge';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -24,6 +26,8 @@ export default function RootLayout() {
     Poppins_500Medium,
     Poppins_600SemiBold,
     Poppins_700Bold,
+    JetBrainsMono_400Regular,
+    JetBrainsMono_500Medium,
   });
   const [initialSettings, setInitialSettings] = useState<Settings | null>(null);
 
@@ -63,6 +67,8 @@ function AppStack() {
           headerTintColor: colors.text,
           headerTitleStyle: { fontFamily: fonts.semibold },
           headerShadowVisible: false,
+          // Light/dark switch on every screen (the home screen has it in its own header row).
+          headerRight: () => <ThemeToggle />,
           contentStyle: { backgroundColor: colors.background },
         }}
       >

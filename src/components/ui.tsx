@@ -12,6 +12,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSettings } from '../lib/SettingsContext';
 import { fonts, useTheme } from '../theme/theme';
 
 // ---------- Text ----------
@@ -23,7 +24,7 @@ const textVariants = {
   body: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 24 },
   bodyStrong: { fontFamily: fonts.medium, fontSize: 16, lineHeight: 24 },
   small: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 18 },
-  label: { fontFamily: fonts.medium, fontSize: 12, lineHeight: 16, letterSpacing: 1.5 },
+  label: { fontFamily: fonts.monoMedium, fontSize: 12, lineHeight: 16, letterSpacing: 1.5, textTransform: 'uppercase' },
 } satisfies Record<string, TextStyle>;
 
 type TextProps = {
@@ -225,7 +226,7 @@ export function Stepper({
   return (
     <View style={styles.stepper}>
       <StepButton label="−" onPress={() => change(-step)} disabled={value <= min} />
-      <Text style={{ fontFamily: fonts.semibold, fontSize: 17, color: colors.text, minWidth: 60, textAlign: 'center' }}>
+      <Text style={{ fontFamily: fonts.monoMedium, fontSize: 17, color: colors.text, minWidth: 60, textAlign: 'center' }}>
         {display ?? value}
       </Text>
       <StepButton label="+" onPress={() => change(step)} disabled={value >= max} />
@@ -262,7 +263,34 @@ export function Toggle({ value, onChange }: { value: boolean; onChange: (value: 
   );
 }
 
+// Light/dark switch: picks the opposite of what is shown now and saves it in the app's settings
+// (Settings > Theme can set it back to "System").
+export function ThemeToggle() {
+  const { colors, isDark } = useTheme();
+  const { updateSettings } = useSettings();
+  const next = isDark ? 'light' : 'dark';
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Switch to ${next} mode`}
+      hitSlop={8}
+      onPress={() => updateSettings({ theme: next })}
+      style={({ pressed }) => [styles.themeToggle, { borderColor: colors.text, opacity: pressed ? 0.6 : 1 }]}
+    >
+      <Text style={{ fontFamily: fonts.monoMedium, fontSize: 11, letterSpacing: 1, color: colors.text }}>
+        {next === 'dark' ? 'DARK' : 'LIGHT'}
+      </Text>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
+  themeToggle: {
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
   button: {
     borderWidth: 1.5,
     borderRadius: 16,
