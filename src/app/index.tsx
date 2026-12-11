@@ -8,7 +8,7 @@ import { addDays, formatLongDate, formatTime, toDayKey, todayKey } from '../lib/
 import { currentStreak, dayMessage, dayScore, formatPoints, scoresByDay } from '../lib/scoring';
 import { slotsForDay } from '../lib/slots';
 import { useNow } from '../lib/useNow';
-import { AppText, Button, Divider, Screen, Section } from '../components/ui';
+import { AppText, Button, Divider, Screen, Section, ThemeToggle } from '../components/ui';
 import { useTheme } from '../theme/theme';
 
 export default function TodayScreen() {
@@ -38,9 +38,10 @@ export default function TodayScreen() {
         <AppText variant="label" muted>
           ARIADNE
         </AppText>
-        <View style={{ flexDirection: 'row' }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <Button title="History" variant="ghost" size="small" onPress={() => router.push('/history')} />
           <Button title="Settings" variant="ghost" size="small" onPress={() => router.push('/settings')} />
+          <ThemeToggle />
         </View>
       </View>
       <AppText variant="heading">{formatLongDate(new Date())}</AppText>
