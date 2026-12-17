@@ -44,10 +44,12 @@
     "preset": "jest-expo"
   },
   "overrides": {
-    "minimatch@9": "11.0.8",
-    "minimatch@10": "11.0.8",
+    "minimatch@9": "11.0.13",
+    "minimatch@10": "11.0.13",
+    "minimatch@11": "11.0.13",
     "glob@10": "14.0.6",
     "glob@13": "14.0.6",
-    "glob@14": "14.0.6"
+    "glob@14": "14.0.6",
+    "test-exclude@6": "8.0.0"
   }
 }
